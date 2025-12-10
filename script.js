@@ -82,19 +82,26 @@ console.log(maximaAyer,maximaHoy,maximaManana)
 
 // Escriba una función llamada onlyUniques que acepte cualquier número de argumentos y devuelva un array de elementos únicos, sin repetidos.
 function onlyUniques(...array){
- const result = array.filter((element,index) => {
-    return array.indexOf(element) === index
-  })
-  return result
+ return array.filter((element,index) => { array.indexOf(element) === index })
 }
 resultOnlyUniques = onlyUniques(4 ,17 ,2 ,25 , 17 ,32 ,33 ,2 ,3)
 console.log("El resultado es: ",resultOnlyUniques)
 
 // Escriba una función llamada combineAllArrays que pueda recibir cualquier cantidad de arrays como argumentos y los combine todos en un solo array.
-function combineAllArrays(...all) {
-  return all
+// function combineAllArrays(...all) {
+//   return all.flat()
+// }
+// // .flat quita una profundidad a los array, los aplana
+// console.log("Todo en un array",combineAllArrays([1,2],[3,4],[5,6],[7,8]))
+
+
+const combineAllArrays = (...muchosArrays) => {
+  const soloUnResultado = muchosArrays.reduce((a, e) => {
+    return [...a, ...e];
+  }, [])
+  return soloUnResultado;
 }
-console.log(combineAllArrays([1,2],[3,4],[5,6],[7,8]))
+console.log("Ejercicio 6 Spread/Rest:", combineAllArrays([2, 7, 3, 1],[2, 7, 4, 12],[2, 44, 22, 7, 3, 1]))
 
 // Escriba una función llamada sumAndSquare que reciba cualquier número de argumentos, los eleve al cuadrado y devuelva la suma de todos los valores cuadrados.
 function sumAndSquare (...all) {
